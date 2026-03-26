@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madamy Lu • Saboaria Artesanal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap');
+        
+        .logo-font { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #f8a5c2 100%);
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .product-card:hover {
+            transform: scale(1.06) rotate(1deg);
+            box-shadow: 0 25px 50px -12px rgb(248 165 194);
+        }
+        
+        .bubble { animation: floatBubble 8s ease-in-out infinite; }
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b-2 border-pink-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://image2url.com/r2/default/images/1774540500130-d0a2355e-fd52-417a-825f-6e212db6d1fa.jpg" 
+                     alt="Madamy Lu Logo" class="w-14 h-14 object-contain rounded-2xl">
+                <div>
+                    <h1 class="logo-font text-4xl font-bold text-pink-500 tracking-tighter">Madamy Lu</h1>
+                    <p class="text-xs text-pink-400 -mt-1 font-medium tracking-[2px]">SABOARIA ARTESANAL</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-pink-700 font-medium">
+                <a href="#inicio" onclick="smoothScrollTo('inicio')" class="hover:text-pink-500">Início</a>
+                <a href="#sobre" onclick="smoothScrollTo('sobre')" class="hover:text-pink-500">Sobre a Lu</a>
+                <a href="#produtos" onclick="smoothScrollTo('produtos')" class="hover:text-pink-500">Produtos</a>
+                <a href="#depoimentos" onclick="smoothScrollTo('depoimentos')" class="hover:text-pink-500">Depoimentos</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="flex items-center gap-2 bg-white border-2 border-pink-300 hover:border-pink-400 text-pink-600 px-6 py-3 rounded-3xl font-medium">
+                    <i class="fa-solid fa-shopping-bag text-xl"></i>
+                    <span id="cart-count" class="bg-pink-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+                
+                <a href="https://wa.me/5517997558625?text=Oi%20Madamy%20Lu!%20Vim%20pelo%20seu%20site%20%F0%9F%92%95" target="_blank"
+                   class="flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-3xl font-semibold">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span class="hidden sm:inline">Falar com a Lu</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center z-10">
+            <div class="space-y-8">
+                <h1 class="text-7xl md:text-8xl font-bold logo-font text-pink-600 leading-none tracking-tighter">Madamy Lu</h1>
+                <p class="text-4xl text-pink-700">Saboaria Artesanal</p>
+                <p class="text-xl text-pink-600">Sabonetes, geleias e mimos feitos com muito amor.</p>
+                
+                <div class="flex gap-4 flex-wrap">
+                    <button onclick="smoothScrollTo('produtos')" class="bg-pink-600 hover:bg-pink-700 text-white px-10 py-6 rounded-3xl text-xl font-medium">Ver Produtos</button>
+                    <a href="https://wa.me/5517997558625" target="_blank" class="border-2 border-pink-600 text-pink-600 hover:bg-pink-100 px-10 py-6 rounded-3xl text-xl font-medium flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i> Falar com a Lu
+                    </a>
+                </div>
+            </div>
+            
+            <div class="flex justify-center">
+                <img src="https://image2url.com/r2/default/images/1774540500130-d0a2355e-fd52-417a-825f-6e212db6d1fa.jpg" 
+                     alt="Madamy Lu Logo" class="w-80 md:w-96 drop-shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a Lu -->
+    <section id="sobre" class="py-24 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7">
+                <h2 class="text-5xl font-bold text-pink-700 logo-font">Oi, eu sou a Lu! 🌸</h2>
+                <p class="mt-6 text-lg text-pink-700">Todos os produtos são feitos por mim, à mão, com muito carinho e ingredientes naturais.</p>
+            </div>
+            <div class="md:col-span-5 text-center">
+                <div class="text-8xl">👩‍🍳🌷</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section id="produtos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-6xl text-center logo-font text-pink-700 mb-12">Nossos Produtos</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JS vai preencher -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (mantido) -->
+    <section id="depoimentos" class="py-24 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl text-center logo-font text-pink-700 mb-12">O que as clientes dizem</h2>
+            <!-- Os depoimentos continuam iguais -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Você pode manter os 4 depoimentos que eu coloquei antes -->
+                <div class="bg-white p-8 rounded-3xl shadow">★★★★★<p class="italic mt-4">"Os sabonetes são incríveis!"</p><p class="mt-6 font-medium">Ana Clara</p></div>
+                <!-- Repita para os outros 3 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho (mantido igual) -->
+    <!-- ... (o modal do carrinho fica igual ao da versão anterior) ... -->
+
+    <script>
+        // === PRODUTOS COM LINKS DIRETOS ===
+        const products = [
+            {
+                id: 1,
+                name: "Sabonete Massageador",
+                description: "120 a 130g",
+                price: 16.00,
+                image: "https://image2url.com/r2/default/images/1774539506794-24b3c3f5-b5c5-42d7-86c1-57e0dacbba66.jpg"
+            },
+            {
+                id: 2,
+                name: "Geleia de Banho",
+                description: "",
+                price: 21.00,
+                image: "https://image2url.com/r2/default/images/1774539416665-d161ce04-0ee1-4f3f-a405-8cf10b1324d9.jpg"
+            },
+            {
+                id: 3,
+                name: "Sabonete em Formato de Rosa",
+                description: "70g",
+                price: 12.50,
+                image: "https://image2url.com/r2/default/images/1774539635832-9291596a-bd6e-4deb-82f6-f2006d1b22e9.jpg"
+            },
+            // Adicione os outros produtos da mesma forma...
+            // (coloque todos os 9 como na versão anterior)
+        ];
+
+        // O resto do JavaScript (addToCart, carrinho, etc) fica igual ao da última versão que te enviei.
+
+        // ... (mantenha todo o script do carrinho e funções)
+    </script>
+</body>
+</html>
